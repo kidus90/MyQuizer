@@ -1,56 +1,45 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-function HomeScreen() {
-  return (
-    <View style={styles.screenContainer}>
-      <Text style={styles.screenTitle}>Home</Text>
-      <Text>Welcome to MyQuizer!</Text>
-    </View>
-  );
-}
-
-function SubjectsScreen() {
-  return (
-    <View style={styles.screenContainer}>
-      <Text style={styles.screenTitle}>Subjects</Text>
-      <Text>List your subjects here.</Text>
-    </View>
-  );
-}
-
-function QuestScreen() {
-  return (
-    <View style={styles.screenContainer}>
-      <Text style={styles.screenTitle}>Quest</Text>
-      <Text>Your quiz quests will show here.</Text>
-    </View>
-  );
-}
-
-function ProfileScreen() {
-  return (
-    <View style={styles.screenContainer}>
-      <Text style={styles.screenTitle}>Profile</Text>
-      <Text>Show user info here.</Text>
-    </View>
-  );
-}
+import LoginScreen from './screens/LoginScreen';
+import HomeScreen from './screens/HomeScreen';
+import SubjectsScreen from './screens/SubjectsScreen';
+import QuestScreen from './screens/QuestScreen';
+import ProfileScreen from './screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
 export default function App() {
+  const [currentUser, setCurrentUser] = useState(null);
+
+  const handleLogin = (username) => {
+    setCurrentUser(username);
+  };
+
+  // Show login first
+  if (!currentUser) {
+    return (
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <LoginScreen onLogin={handleLogin} />
+      </KeyboardAvoidingView>
+    );
+  }
+
+  // After login, show your tab navigation
   return (
     <NavigationContainer>
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
       <Tab.Navigator
         screenOptions={({ route }) => ({
           headerShown: false,
-          tabBarShowLabel: false,
+          tabBarShowLabel: true,
           tabBarStyle: {
             position: 'absolute',
             left: 16,
@@ -58,6 +47,7 @@ export default function App() {
             bottom: 16,
             borderRadius: 24,
             backgroundColor: '#ffffff',
+            height: 64,
 
             // subtle shadow
             shadowColor: '#000',
@@ -66,9 +56,9 @@ export default function App() {
             shadowRadius: 8,
             elevation: 8,
           },
-          tabBarActiveTintColor: '#1565c0',
-          tabBarInactiveTintColor: '#777',
-          tabBarIcon: ({ focused, color, size }) => {
+          tabBarActiveTintColor: '#2563eb',
+          tabBarInactiveTintColor: '#6b7280',
+          tabBarIcon: ({ focused, color }) => {
             let iconName;
 
             if (route.name === 'Home') {
@@ -93,17 +83,3 @@ export default function App() {
     </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  screenContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#f5f5f5',
-  },
-  screenTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-    marginBottom: 8,
-  },
-});
