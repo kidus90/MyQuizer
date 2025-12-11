@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar, View } from 'expo-status-bar';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';

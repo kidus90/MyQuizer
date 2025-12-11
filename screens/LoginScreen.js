@@ -40,7 +40,7 @@ export default function LoginScreen({ onLogin }) {
         <View style={styles.loginCard}>
           <Text style={styles.loginTitle}>Welcome back</Text>
 
-          <Text style={styles.inputLabel}>Username</Text>
+          <Text style={styles.inputLabel}>Name</Text>
           <TextInput
             style={styles.input}
             placeholder="admin or demo"
